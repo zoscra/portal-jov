@@ -1,0 +1,31 @@
+{
+  "name": "job-scraper-nodejs",
+  "version": "1.0.0",
+  "description": "Professional job scraper with Node.js and Puppeteer",
+  "main": "scraper_nodejs.js",
+  "scripts": {
+    "start": "node scraper_nodejs.js",
+    "scrape": "node scraper_nodejs.js",
+    "test": "jest",
+    "dev": "nodemon scraper_nodejs.js"
+  },
+  "keywords": [
+    "scraper",
+    "jobs",
+    "puppeteer",
+    "automation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer": "^21.6.0",
+    "axios": "^1.6.2",
+    "cheerio": "^1.0.0-rc.12",
+    "dotenv": "^16.3.1",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "jest": "^29.7.0"
+  }
+}

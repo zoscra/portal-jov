@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Scraper Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Job Scraper Dashboard</h1>
+            <p class="subtitle">Professional Full-Stack Job Aggregator</p>
+        </header>
+
+        <div class="stats-grid" id="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="total-jobs">0</div>
+                <div class="stat-label">Total Jobs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="total-companies">0</div>
+                <div class="stat-label">Companies</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="remote-jobs">0</div>
+                <div class="stat-label">Remote Jobs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="remote-percentage">0%</div>
+                <div class="stat-label">Remote %</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search jobs (Python, JavaScript, React...)">
+                <button onclick="searchJobs()">Search</button>
+            </div>
+            <div class="filters">
+                <select id="source-filter" onchange="filterJobs()">
+                    <option value="">All Sources</option>
+                    <option value="python-demo">Python Demo</option>
+                    <option value="nodejs-demo">Node.js Demo</option>
+                </select>
+                <label>
+                    <input type="checkbox" id="remote-filter" onchange="filterJobs()">
+                    Remote Only
+                </label>
+            </div>
+        </div>
+
+        <div class="jobs-container" id="jobs-container">
+            <div class="loading">Loading jobs...</div>
+        </div>
+
+        <div class="pagination" id="pagination">
+            <button id="prev-btn" onclick="prevPage()" disabled>Previous</button>
+            <span id="page-info">Page 1</span>
+            <button id="next-btn" onclick="nextPage()">Next</button>
+        </div>
+
+        <footer>
+            <p>Built with <strong>Python Flask</strong> + <strong>Node.js</strong> + <strong>Puppeteer</strong></p>
+            <div class="tech-stack">
+                <span class="badge">Flask</span>
+                <span class="badge">Node.js</span>
+                <span class="badge">Puppeteer</span>
+                <span class="badge">BeautifulSoup</span>
+                <span class="badge">SQLite</span>
+                <span class="badge">Docker</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

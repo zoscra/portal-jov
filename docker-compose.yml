@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # Flask API Backend
+  api:
+    build: .
+    container_name: job-scraper-api
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - DATABASE_URL=sqlite:///data/jobs.db
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - scraper-network
+
+  # Node.js Scraper (runs periodically)
+  scraper-node:
+    build: .
+    container_name: job-scraper-node
+    command: node scraper_nodejs.js
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      - api
+    networks:
+      - scraper-network
+    profiles:
+      - scraper
+
+  # Python Scraper (runs periodically)
+  scraper-python:
+    build: .
+    container_name: job-scraper-python
+    command: python scraper_python.py
+    environment:
+      - FLASK_ENV=production
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      - api
+    networks:
+      - scraper-network
+    profiles:
+      - scraper
+
+networks:
+  scraper-network:
+    driver: bridge
+
+volumes:
+  data:
+  logs:
